@@ -38,3 +38,43 @@ findGiftPath(workshop, 'doll')
 
 findGiftPath(workshop, 'plane')
 // ➜ [] */
+
+function findGiftPath(obj, target) {
+  function helper(currentObj, path) {
+    for (let key in currentObj) {
+      const value = currentObj[key];
+
+      if (value === target) {
+        return [...path, key];
+      }
+
+      if (typeof value === 'object' && value !== null) {
+        const result = helper(value, [...path, key]);
+        if (result.length > 0) {
+          return result; 
+        }
+      }
+    }
+
+    return [];
+  }
+
+  return helper(obj, []);
+}
+
+const workshop = {
+  storage: {
+    shelf: {
+      box1: 'train',
+      box2: 'switch'
+    },
+    box: 'car'
+  },
+  gift: 'doll'
+}
+
+console.log(findGiftPath(workshop, 'train'));  
+console.log(findGiftPath(workshop, 'switch')); 
+console.log(findGiftPath(workshop, 'car')); 
+console.log(findGiftPath(workshop, 'doll')); 
+console.log(findGiftPath(workshop, 'plane')); 

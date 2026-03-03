@@ -1,0 +1,55 @@
+    <!DOCTYPE html>
+    <html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Ejercicio 3</title>
+    </head>
+    <body>
+
+    <!-- Ejercicio 3.1 -->
+    <h2>Ejercicio 3.1</h2>
+    <ul id="list">
+        <li>Elemento 1</li>
+        <li>Elemento 2</li>
+        <li>Elemento 3</li>
+        <li>Elemento 4</li>
+        <li>Elemento 5</li>
+    </ul>
+
+    <!-- Ejercicio 3.2 -->
+    <h2>Ejercicio 3.2</h2>
+    <button id="alertBtn">Mostrar alerta</button>
+    <div id="messageBox"></div>
+
+    <script>
+        /* Ejercicio 3.1 */
+        const items = document.querySelectorAll("#list li");
+
+        items.forEach(item => {
+        item.addEventListener("mouseenter", () => {
+            item.style.backgroundColor = "orange";
+            item.style.color = "white";
+        });
+
+        item.addEventListener("mouseleave", () => {
+            item.style.backgroundColor = "#ddd";
+            item.style.color = "black";
+        });
+        });
+
+        /* Ejercicio 3.2 */
+        const alertBtn = document.getElementById("alertBtn");
+        const messageBox = document.getElementById("messageBox");
+
+        alertBtn.addEventListener("click", () => {
+        messageBox.innerHTML = `<div class="alert">¡Acción completada!</div>`;
+
+        setTimeout(() => {
+            messageBox.innerHTML = "";
+        }, 3000);
+        });
+    </script>
+
+    </body>
+    </html>

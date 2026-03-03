@@ -8,3 +8,36 @@
  * - Expresión balanceada: { [ a * ( c + d ) ] - 5 }
  * - Expresión no balanceada: { a * ( c + d ) ] - 5 }
  */
+
+    function isBalanced(expression) {
+    const stack = [];
+    const pairs = {
+        ')': '(',
+        '}': '{',
+        ']': '['
+    };
+
+    for (let char of expression) {
+        if (char === '(' || char === '{' || char === '[') {
+        stack.push(char);
+        }
+
+        if (char === ')' || char === '}' || char === ']') {
+        if (stack.length === 0) return false;
+
+        const last = stack.pop();
+
+        if (last !== pairs[char]) {
+            return false;
+        }
+        }
+    }
+
+    return stack.length === 0;
+    }
+
+    const exp1 = "{ [ a * ( c + d ) ] - 5 }";
+    const exp2 = "{ a * ( c + d ) ] - 5 }";
+
+    console.log(isBalanced(exp1)); 
+    console.log(isBalanced(exp2));

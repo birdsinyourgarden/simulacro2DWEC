@@ -23,3 +23,4 @@
  * "¡Inscripción recibida! Nombre: ___, Email: ___, Curso: ___"
  * Evita que la página se recargue al enviar.
  */
+

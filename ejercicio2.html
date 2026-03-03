@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ejercicio 2</title>
+</head>
+<body>
+
+    <!-- Ejercicio 2.1 -->
+    <h2>Ejercicio 2.1</h2>
+    <button id="counterBtn">Responder correctamente</button>
+    <p id="counterText">Has respondido 0 preguntas correctamente</p>
+
+    <!-- Ejercicio 2.2 -->
+    <h2>Ejercicio 2.2</h2>
+    <div class="card" id="card">Pasa el ratón aquí</div>
+
+    <!-- Ejercicio 2.3 -->
+    <h2>Ejercicio 2.3</h2>
+    <textarea id="textarea" rows="4" cols="40"></textarea>
+    <p id="preview"></p>
+
+    <!-- Ejercicio 2.4 -->
+    <h2>Ejercicio 2.4</h2>
+    <form id="form">
+        <input type="text" id="name" placeholder="Nombre" required><br><br>
+        <input type="email" id="email" placeholder="Email" required><br><br>
+        <input type="text" id="course" placeholder="Curso" required><br><br>
+        <button type="submit">Enviar</button>
+    </form>
+    <p id="formMessage"></p>
+
+    <script>
+        /* Ejercicio 2.1 */
+        let count = 0;
+        const counterBtn = document.getElementById("counterBtn");
+        const counterText = document.getElementById("counterText");
+
+        counterBtn.addEventListener("click", function() {
+        count++;
+        counterText.textContent = `Has respondido ${count} preguntas correctamente`;
+        });
+
+        /* Ejercicio 2.2 */
+        const card = document.getElementById("card");
+
+        card.addEventListener("mouseenter", function() {
+        card.style.backgroundColor = "yellow";
+        });
+
+        card.addEventListener("mouseleave", function() {
+        card.style.backgroundColor = "lightblue";
+        });
+
+        /* Ejercicio 2.3 */
+        const textarea = document.getElementById("textarea");
+        const preview = document.getElementById("preview");
+
+        textarea.addEventListener("input", function() {
+        preview.textContent = textarea.value;
+        });
+
+        /* Ejercicio 2.4 */
+        const form = document.getElementById("form");
+        const formMessage = document.getElementById("formMessage");
+
+        form.addEventListener("submit", function(event) {
+        event.preventDefault();
+
+        const name = document.getElementById("name").value;
+        const email = document.getElementById("email").value;
+        const course = document.getElementById("course").value;
+
+        formMessage.textContent = `¡Inscripción recibida! Nombre: ${name}, Email: ${email}, Curso: ${course}`;
+        });
+    </script>
+
+    </body>
+    </html>
